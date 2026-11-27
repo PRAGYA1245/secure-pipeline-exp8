@@ -1,0 +1,16 @@
+name: Secure Pipeline
+
+on:
+  push:
+
+jobs:
+  test-secret:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test Secret
+        run: |
+          echo "Secret is available"
+          echo "Password length is ${#MY_PASSWORD}"
+        env:
+          MY_PASSWORD: ${{ secrets.MY_PASSWORD }}
